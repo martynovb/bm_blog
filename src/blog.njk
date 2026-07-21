@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Blog
+description: Blog posts and essays.
+permalink: /blog/
+---
+
+<section class="content-page">
+  <h1>Blog</h1>
+
+  {% if collections.posts.length %}
+    <div class="mt-10 grid max-w-3xl gap-3">
+      {% for post in collections.posts | reverse %}
+        <a class="group block border-b border-line py-5 transition hover:border-accent/60" href="{{ post.url }}">
+          <p class="text-sm font-semibold text-accent">{{ post.data.displayDate }}</p>
+          <h2 class="mt-2 mb-0 text-xl font-bold tracking-normal text-ink transition group-hover:text-accent">{{ post.data.title }}</h2>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Posts will be listed here when the blog content is ready.</p>
+  {% endif %}
+</section>

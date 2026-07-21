@@ -20,7 +20,7 @@
   }
 
   body {
-    @apply min-h-screen bg-page font-sans text-ink antialiased;
+    @apply flex min-h-screen flex-col bg-page font-sans text-ink antialiased;
     background:
       radial-gradient(circle at 78% 9%, rgba(105, 199, 207, 0.22), transparent 30rem),
       radial-gradient(circle at 16% 12%, rgba(108, 31, 49, 0.2), transparent 26rem),
@@ -79,6 +79,10 @@
     @apply mt-10 mb-3 text-2xl font-bold tracking-normal text-ink;
   }
 
+  .content-page h3 {
+    @apply mt-8 mb-3 text-xl font-bold tracking-normal text-ink;
+  }
+
   .content-page p {
     @apply max-w-3xl text-base leading-7 text-muted;
   }
@@ -87,7 +91,19 @@
     @apply mt-4 mb-8 max-w-3xl list-disc space-y-2 pl-5 text-base leading-7 text-muted;
   }
 
+  .content-page ol {
+    @apply mt-4 mb-8 max-w-3xl list-decimal space-y-2 pl-5 text-base leading-7 text-muted;
+  }
+
   .content-page li::marker {
     @apply text-accent;
+  }
+
+  .content-page blockquote {
+    @apply my-8 max-w-3xl border-l-2 border-accent pl-5 text-lg leading-8 text-ink;
+  }
+
+  .content-page hr {
+    @apply my-10 max-w-3xl border-line;
   }
 }

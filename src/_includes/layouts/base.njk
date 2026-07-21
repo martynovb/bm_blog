@@ -20,13 +20,13 @@
       </div>
     </header>
 
-    <main>
+    <main class="flex-1">
       {{ content | safe }}
     </main>
 
     <footer class="border-t border-line/80">
       <div class="page-shell py-10">
-        <div class="flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row">
+        <div class="flex flex-col justify-between gap-6 pb-8 md:flex-row">
           <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer navigation">
             {% for item in site.nav %}
               <a class="text-sm font-medium text-muted hover:text-ink" href="{{ item.url }}">{{ item.label }}</a>
@@ -38,7 +38,7 @@
             {% endfor %}
           </nav>
         </div>
-        <p class="pt-7 text-center text-sm text-muted">Designed and built by {{ site.author }} · Powered by <a class="font-semibold text-accent hover:text-ink" href="https://www.11ty.dev/">Eleventy</a></p>
+        <p class="pt-7 text-center text-sm text-muted">Designed and built by {{ site.author }}</p>
       </div>
     </footer>
   </body>
