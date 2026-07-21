@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | {{ site.name }}</title>
+    <meta name="description" content="{{ description or site.description }}">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+  <body class="selection:bg-accent/30 selection:text-ink">
+    <header class="sticky top-0 z-10 border-b border-line/80 bg-page/80 backdrop-blur">
+      <div class="page-shell flex min-h-16 items-center justify-between gap-5">
+        <a class="text-lg font-bold tracking-normal text-ink" href="/" aria-label="{{ site.name }} home">{{ site.name }}</a>
+        <nav class="flex flex-wrap items-center justify-end gap-1" aria-label="Primary navigation">
+          {% for item in site.nav %}
+            <a class="nav-link{% if page.url == item.url %} nav-link-active{% endif %}" href="{{ item.url }}">{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      {{ content | safe }}
+    </main>
+
+    <footer class="border-t border-line/80">
+      <div class="page-shell py-10">
+        <div class="flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row">
+          <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer navigation">
+            {% for item in site.nav %}
+              <a class="text-sm font-medium text-muted hover:text-ink" href="{{ item.url }}">{{ item.label }}</a>
+            {% endfor %}
+          </nav>
+          <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Social links">
+            {% for item in site.footerLinks %}
+              <a class="text-sm font-medium text-muted hover:text-ink" href="{{ item.url }}">{{ item.label }}</a>
+            {% endfor %}
+          </nav>
+        </div>
+        <p class="pt-7 text-center text-sm text-muted">Designed and built by {{ site.author }} · Powered by <a class="font-semibold text-accent hover:text-ink" href="https://www.11ty.dev/">Eleventy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

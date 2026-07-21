@@ -1,0 +1,19 @@
+{
+  "name": "bm-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./src/assets/css/site.css --minify",
+    "build": "npm run build:css && eleventy",
+    "dev:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./src/assets/css/site.css --watch=always",
+    "dev:11ty": "eleventy --serve",
+    "dev": "run-p dev:css dev:11ty"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@tailwindcss/cli": "^4.3.3",
+    "npm-run-all2": "^8.0.4",
+    "tailwindcss": "^4.3.3"
+  }
+}
